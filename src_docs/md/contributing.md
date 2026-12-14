@@ -9,22 +9,22 @@ change must deviate from it, update that chapter in the same change.
 
 1. Clone the repository and enter it:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-dexypy.git
-    cd vexy-dexypy
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-dexypy.git
+   cd vexy-dexypy
+   ```
 
-2. Install the package with all extras and the dev tools:
+1. Install the package with all extras and the dev tools:
 
-    ```bash
-    uv sync --extra all
-    ```
+   ```bash
+   uv sync --extra all
+   ```
 
-3. Install Chromium for Playwright:
+1. Install Chromium for Playwright:
 
-    ```bash
-    uv run playwright install chromium
-    ```
+   ```bash
+   uv run playwright install chromium
+   ```
 
 ## Run the checks
 

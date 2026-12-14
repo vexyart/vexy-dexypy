@@ -11,33 +11,41 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
-keywords = ["slides", "pdf", "html", "presentation", "playwright", "reveal.js", "webflow"]
+keywords = [
+  "slides",
+  "pdf",
+  "html",
+  "presentation",
+  "playwright",
+  "reveal.js",
+  "webflow",
+]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Environment :: Console",
-    "Intended Audience :: Developers",
-    "Intended Audience :: End Users/Desktop",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Topic :: Multimedia :: Graphics :: Presentation",
-    "Topic :: Text Processing :: Markup :: HTML",
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Graphics :: Presentation",
+  "Topic :: Text Processing :: Markup :: HTML",
 ]
 dependencies = [
-    "httpx[http2]>=0.27",
-    "beautifulsoup4>=4.12",
-    "lxml>=5.2",
-    "selectolax>=0.3.21",
-    "pypdf>=5.0",
-    "fire>=0.6",
-    "loguru>=0.7",
-    "rich>=13.7",
-    "anyio>=4",
-    # `live` fetch mode (the default, issue 103) drives a headless browser.
-    "playwright>=1.48",
+  "httpx[http2]>=0.27",
+  "beautifulsoup4>=4.12",
+  "lxml>=5.2",
+  "selectolax>=0.3.21",
+  "pypdf>=5.0",
+  "fire>=0.6",
+  "loguru>=0.7",
+  "rich>=13.7",
+  "anyio>=4",
+  # `live` fetch mode (the default, issue 103) drives a headless browser.
+  "playwright>=1.48",
 ]
 
 [project.optional-dependencies]
@@ -45,11 +53,7 @@ dependencies = [
 extract = ["trafilatura>=1.12"]
 pdf = ["pikepdf>=9.4"]
 vision = ["instructor>=1"]
-all = [
-    "playwright>=1.48",
-    "trafilatura>=1.12",
-    "pikepdf>=9.4",
-]
+all = ["playwright>=1.48", "trafilatura>=1.12", "pikepdf>=9.4"]
 
 [project.urls]
 Documentation = "https://vexy.dev/vexy-dexypy/"
@@ -99,12 +103,12 @@ artifacts = ["src/vexy_dexypy/assets/**"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "src/vexy_dexypy",
-    "tests",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE",
-    "pyproject.toml",
+  "src/vexy_dexypy",
+  "tests",
+  "README.md",
+  "CHANGELOG.md",
+  "LICENSE",
+  "pyproject.toml",
 ]
 exclude = ["**/.DS_Store", "**/ruvector.db", "tests/**/.DS_Store"]
 

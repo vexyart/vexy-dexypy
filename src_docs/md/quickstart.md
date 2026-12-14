@@ -12,30 +12,30 @@ This page builds decks from one web page and then from a local file.
 
 1. Run `build` with the URL:
 
-    ```bash
-    vexy-dexypy build https://www.vexy.art/lines/
-    ```
+   ```bash
+   vexy-dexypy build https://www.vexy.art/lines/
+   ```
 
-    The tool fetches the page, classifies it, plans the slide breaks at the
-    default 1280×720 stage, and runs every available strategy.
+   The tool fetches the page, classifies it, plans the slide breaks at the
+   default 1280×720 stage, and runs every available strategy.
 
-2. Read the summary table. Each row shows a strategy, a ✓ or ✗, the slide
+1. Read the summary table. Each row shows a strategy, a ✓ or ✗, the slide
    count, and the output folder or the error:
 
-    ```text
-    strategy     result  slides  output / error
-    playwright   ✓           11  out/www-vexy-art-lines/playwright
-    reveal       ✓            9  out/www-vexy-art-lines/reveal
-    2/2 strategies succeeded.
-    ```
+   ```text
+   strategy     result  slides  output / error
+   playwright   ✓           11  out/www-vexy-art-lines/playwright
+   reveal       ✓            9  out/www-vexy-art-lines/reveal
+   2/2 strategies succeeded.
+   ```
 
-    The slide counts depend on the live page and on which engines you have
-    installed.
+   The slide counts depend on the live page and on which engines you have
+   installed.
 
-3. Open a strategy's preview, for example
+1. Open a strategy's preview, for example
    `out/www-vexy-art-lines/playwright/index.html`, to page through its slides.
 
-4. Pick the best rendering of each slide from the strategy folders. Every
+1. Pick the best rendering of each slide from the strategy folders. Every
    folder uses the same numbering: `01-slide.pdf`, `02-slide.pdf`, and so on.
 
 ## Choose strategies and stage size
@@ -73,15 +73,15 @@ without fetching again.
 
 - Re-render one strategy from the existing sidecars:
 
-    ```bash
-    vexy-dexypy render www-vexy-art-lines reveal
-    ```
+  ```bash
+  vexy-dexypy render www-vexy-art-lines reveal
+  ```
 
 - Split an existing PDF into numbered slides with a preview:
 
-    ```bash
-    vexy-dexypy split out/www-vexy-art-lines/playwright/_combined.pdf \
-        --out out/www-vexy-art-lines/playwright --svg
-    ```
+  ```bash
+  vexy-dexypy split out/www-vexy-art-lines/playwright/_combined.pdf \
+      --out out/www-vexy-art-lines/playwright --svg
+  ```
 
 See [Command line](cli.md) for every command and flag.

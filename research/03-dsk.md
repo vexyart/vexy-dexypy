@@ -2,7 +2,7 @@
 
 *Open-source libraries that eat HTML and spit out slide decks — organized by pipeline stage, with clear winners and honest caveats.*
 
----
+______________________________________________________________________
 
 ## Step 1: Readers — Fetch HTML and Assets
 
@@ -40,7 +40,7 @@ save_webpage(
 - Use a custom **Playwright** script for SPAs that assemble their DOM entirely in JavaScript.
 - Fall back to `wget` when you want zero Python dependencies for a quick test.
 
----
+______________________________________________________________________
 
 ## Step 2: Pre-Importers — Analyze and Classify
 
@@ -108,17 +108,18 @@ for idx in dom.tree_regions_system.sorted_roi_by_pos_xpath:
 This is the most vexy-dex-specific step and there is no off-the-shelf library for it. You need to render the page at 16:9 viewport dimensions and detect where the natural visual breaks are. The approach:
 
 1. Launch Playwright with a viewport matching the target slide deck (e.g., 1920×1080).
-2. Inject a JavaScript snippet that walks the DOM and records the `getBoundingClientRect()` of every block-level element.
-3. Group elements by vertical position into "screenfuls."
-4. Cross-reference with semantic breaks (section tags, H2 headings, `<article>` boundaries).
-5. When a semantic break falls within a screenful, snap the page break to the semantic boundary.
+1. Inject a JavaScript snippet that walks the DOM and records the `getBoundingClientRect()` of every block-level element.
+1. Group elements by vertical position into "screenfuls."
+1. Cross-reference with semantic breaks (section tags, H2 headings, `<article>` boundaries).
+1. When a semantic break falls within a screenful, snap the page break to the semantic boundary.
 
 Tools that help:
+
 - **Playwright Python** (`pip install playwright; playwright install chromium`): The browser automation layer.
 - **Pagespec** ([npmjs.com/package/pagespec](https://www.npmjs.com/package/pagespec)): A CLI that extracts component bounds, computed styles, and occlusion data. It injects a client-side object walker and outputs a JSON tree. Useful as a reference implementation for your own DOM walker.
 - **shot-scraper** (`pip install shot-scraper`): Simon Willison's CLI for Playwright-based screenshots and JavaScript execution. Good for prototyping the viewport analysis without writing browser automation from scratch.
 
----
+______________________________________________________________________
 
 ## Step 3: Importers — Normalize and Restructure
 
@@ -171,7 +172,7 @@ For more complex transformations (Webflow to reveal.js specifically), the npm pa
 
 If the source is MkDocs Material, you already have clean semantic HTML. The pre-importer should detect `<article>` tags and the `.md-content` class. You can then extract sections based on heading hierarchy directly.
 
----
+______________________________________________________________________
 
 ## Step 4: Pre-Exporters — Prepare for Rendering
 
@@ -192,7 +193,7 @@ This stage bridges the gap between normalized DOM and the specific requirements 
 
 - **Reveal.js PDF export**: If you choose the reveal.js strategy, the pre-exporter generates a self-contained HTML file with reveal.js bundled, then passes it to Playwright for PDF export (see Step 5).
 
----
+______________________________________________________________________
 
 ## Step 5: Exporters — HTML to PDF
 
@@ -272,17 +273,17 @@ book.write_to_pdf("output.pdf", start_page=2, end_page=15)
 
 ### Multi-Strategy Matrix
 
-| Strategy | Engine | Best For | JS Support |
-|---|---|---|---|
-| reveal.js → Playwright PDF | Chromium | Webflow, highly styled pages | Full |
-| Paged.js → Puppeteer | Chromium + polyfill | Pages with CSS print rules | Full |
-| Vivliostyle CLI | Chromium + typesetting | Books, long-form documentation | Full |
-| WeasyPrint | Python CSS engine | MkDocs, clean semantic HTML | None |
-| Fullbleed | Rust engine | Batch, deterministic output | None |
-| PlutoPrint | C++ engine | Programmatic page control | None |
-| Gotenberg | Chromium (API) | Microservice architecture | Full |
+| Strategy                   | Engine                 | Best For                       | JS Support |
+| -------------------------- | ---------------------- | ------------------------------ | ---------- |
+| reveal.js → Playwright PDF | Chromium               | Webflow, highly styled pages   | Full       |
+| Paged.js → Puppeteer       | Chromium + polyfill    | Pages with CSS print rules     | Full       |
+| Vivliostyle CLI            | Chromium + typesetting | Books, long-form documentation | Full       |
+| WeasyPrint                 | Python CSS engine      | MkDocs, clean semantic HTML    | None       |
+| Fullbleed                  | Rust engine            | Batch, deterministic output    | None       |
+| PlutoPrint                 | C++ engine             | Programmatic page control      | None       |
+| Gotenberg                  | Chromium (API)         | Microservice architecture      | Full       |
 
----
+______________________________________________________________________
 
 ## Step 6: Writers — Split, Name, and Package
 
@@ -333,7 +334,7 @@ The vexy-dex idea references [vexy-pdfsvgpy](https://github.com/vexyart/vexy-pdf
 - **CairoSVG**: Only goes SVG → PDF, not the reverse.
 - **pdf.js**: Mozilla's PDF renderer can output to canvas, which you can then export as SVG with additional tooling.
 
----
+______________________________________________________________________
 
 ## Cross-Cutting: CLI Framework
 
@@ -354,28 +355,29 @@ if __name__ == "__main__":
 ```
 
 Usage:
+
 ```bash
 python vexy_dex.py process https://www.vexy.art/lines/ --output_dir=./decks --strategies=revealjs,weasyprint
 ```
 
 Fire auto-generates help text and handles argument parsing. For a tool that exposes multiple commands (fetch, analyze, normalize, export, split), it keeps boilerplate minimal.
 
----
+______________________________________________________________________
 
 ## Recommended Default Stack
 
 For a first working version of vexy-dex, this stack covers the full pipeline with minimal dependency pain:
 
 1. **pywebcopy** → fetch page + assets
-2. **@threvo/website-understanding-sdk** → classify page type and detect sections
-3. **betterhtmlchunking** → identify slide boundaries from heading hierarchy
-4. **Playwright + custom JS** → viewport-aware pagination detection
-5. **BeautifulSoup + lxml** → DOM normalization and reveal.js wrapping
-6. **WeasyPrint** (primary) or **Playwright PDF** (fallback for JS-heavy pages) → PDF generation
-7. **pypdf** → split multi-page PDF into single slides
-8. **Python Fire** → CLI
+1. **@threvo/website-understanding-sdk** → classify page type and detect sections
+1. **betterhtmlchunking** → identify slide boundaries from heading hierarchy
+1. **Playwright + custom JS** → viewport-aware pagination detection
+1. **BeautifulSoup + lxml** → DOM normalization and reveal.js wrapping
+1. **WeasyPrint** (primary) or **Playwright PDF** (fallback for JS-heavy pages) → PDF generation
+1. **pypdf** → split multi-page PDF into single slides
+1. **Python Fire** → CLI
 
----
+______________________________________________________________________
 
 ## What to Watch
 
@@ -383,6 +385,6 @@ For a first working version of vexy-dex, this stack covers the full pipeline wit
 - **Paged.js** is under active development and its CLI (`pagedjs-cli`) is the simplest path from HTML to print-quality PDF. The Paged.js team is pushing CSS Paged Media standards through the W3C — betting on Paged.js means betting on web standards.
 - **LLM-based pre-importers**: The vexy-dex idea mentions LLM-based analysis. Libraries like **domdistill** (heading-aware semantic chunking) and **betterhtmlchunking** were designed for LLM pipelines. You could add an optional step where an LLM (via an API like Claude or GPT-4) reviews the detected slide boundaries and suggests adjustments — but that's an enhancement, not a foundation.
 
----
+______________________________________________________________________
 
 *Report compiled May 2026. All tools verified active as of this date. Stars and version numbers are approximate snapshots; check repositories for current status.*

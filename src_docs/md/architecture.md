@@ -31,13 +31,13 @@ the asset folder, a content hash, and metadata (`title`, `generator`).
 The page is then classified. `classify` lowercases the HTML and counts
 fingerprint strings per page type:
 
-| Page type | Fingerprints |
-|---|---|
-| `webflow` | `data-wf-page`, `w-mod-js`, `data-w-id`, `webflow.js` |
+| Page type         | Fingerprints                                                       |
+| ----------------- | ------------------------------------------------------------------ |
+| `webflow`         | `data-wf-page`, `w-mod-js`, `data-w-id`, `webflow.js`              |
 | `mkdocs-material` | `mkdocs-material`, `md-content`, `data-md-component`, `md-typeset` |
-| `docusaurus` | `__docusaurus`, `theme-doc-markdown` |
-| `framer` | `data-framer-name`, `framer.app` |
-| `bubble` | `data-bb-id`, `bubble-element` |
+| `docusaurus`      | `__docusaurus`, `theme-doc-markdown`                               |
+| `framer`          | `data-framer-name`, `framer.app`                                   |
+| `bubble`          | `data-bb-id`, `bubble-element`                                     |
 
 One hit gives confidence `0.5`; each extra hit adds `0.25`, up to `1.0`. The
 highest confidence wins; no hits means `generic`. The result is written to
@@ -140,14 +140,14 @@ The numbers in this example are illustrative.
 
 All errors derive from `VexyDexError` in `vexy_dexypy.errors`:
 
-| Error | Raised when |
-|---|---|
-| `UsageError` | A flag or config value is invalid (exit code 1) |
-| `ReadError` | Fetching, archiving or reading the source fails |
-| `NormalizeError` | A normalizer fails |
-| `ExportError` | An engine fails; isolated to its strategy |
-| `WriteError` | Splitting or SVG conversion fails; isolated to its strategy |
-| `VisionError` | The vision model is unavailable or returns unusable data |
+| Error            | Raised when                                                 |
+| ---------------- | ----------------------------------------------------------- |
+| `UsageError`     | A flag or config value is invalid (exit code 1)             |
+| `ReadError`      | Fetching, archiving or reading the source fails             |
+| `NormalizeError` | A normalizer fails                                          |
+| `ExportError`    | An engine fails; isolated to its strategy                   |
+| `WriteError`     | Splitting or SVG conversion fails; isolated to its strategy |
+| `VisionError`    | The vision model is unavailable or returns unusable data    |
 
 ## Source layout
 

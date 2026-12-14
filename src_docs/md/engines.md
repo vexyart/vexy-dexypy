@@ -4,14 +4,14 @@ A strategy is a named route from the normalized page to a combined PDF. The
 strategy name is also the name of its output folder. `vexy-dexypy` registers
 six strategies.
 
-| Strategy | Engine | Wrapping (chassis) | Available when |
-|---|---|---|---|
-| `playwright` | Chromium `page.pdf` | paged | `playwright` can be imported |
-| `vivliostyle` | Vivliostyle CLI | paged | `vivliostyle` is on `PATH` |
-| `prince` | PrinceXML | paged | `VEXY_DEX_PRINCE_PATH` is set or `prince` is on `PATH` |
-| `reveal` | reveal.js in Chromium | reveal | `playwright` and `pypdf` can be imported |
-| `impress` | impress.js in Chromium | impress | `playwright` and `pypdf` can be imported |
-| `marp` | Marp CLI | marp (Markdown) | `marp` or `npx` is on `PATH` |
+| Strategy      | Engine                 | Wrapping (chassis) | Available when                                         |
+| ------------- | ---------------------- | ------------------ | ------------------------------------------------------ |
+| `playwright`  | Chromium `page.pdf`    | paged              | `playwright` can be imported                           |
+| `vivliostyle` | Vivliostyle CLI        | paged              | `vivliostyle` is on `PATH`                             |
+| `prince`      | PrinceXML              | paged              | `VEXY_DEX_PRINCE_PATH` is set or `prince` is on `PATH` |
+| `reveal`      | reveal.js in Chromium  | reveal             | `playwright` and `pypdf` can be imported               |
+| `impress`     | impress.js in Chromium | impress            | `playwright` and `pypdf` can be imported               |
+| `marp`        | Marp CLI               | marp (Markdown)    | `marp` or `npx` is on `PATH`                           |
 
 ## How a strategy runs
 
@@ -19,10 +19,10 @@ For each strategy the orchestrator:
 
 1. Writes the strategy folder `out/<slug>/<strategy>/`, with `_paged.css` (the
    page size rules) and `_theme.css` (the cosmetic layer).
-2. Builds the engine input from the normalized HTML: `_input.html`, or
+1. Builds the engine input from the normalized HTML: `_input.html`, or
    `_input.md` for Marp.
-3. Calls the engine, which writes `_combined.pdf`, or copies the cached PDF.
-4. Splits `_combined.pdf` into `01-slide.pdf`, `02-slide.pdf`, …, converts them
+1. Calls the engine, which writes `_combined.pdf`, or copies the cached PDF.
+1. Splits `_combined.pdf` into `01-slide.pdf`, `02-slide.pdf`, …, converts them
    to SVG if requested, and writes `index.html`.
 
 Strategies run concurrently in worker threads. Strategies that drive a browser

@@ -332,13 +332,13 @@ def main(): fire.Fire(VexyDex)
 ## Recommended minimum viable pipeline
 
 1. **Read** with `httpx` (static) or `playwright` (dynamic), fall back to `monolith` for archival.
-2. **Classify** by generator/fingerprint; mark "article-shape" pages for trafilatura.
-3. **Measure** natural breakpoints via Playwright `evaluate` returning `getBoundingClientRect` for headings/sections.
-4. **Normalize** with BeautifulSoup (or selectolax when speed matters): wrap into `.reveal > .slides > section`, drop chrome.
-5. **Inject** the paged-media CSS, fixed to your target ratio.
-6. **Render** in parallel with three strategies — Playwright `page.pdf()`, Paged.js CLI, WeasyPrint — and a fourth Marp pipeline that consumes a trafilatura-extracted Markdown stub.
-7. **Slice** each PDF into per-page files with pypdf, then convert to SVG with `vexy-pdfsvgpy`.
-8. **Write** a Reveal preview that lets the user pick slides across strategies.
+1. **Classify** by generator/fingerprint; mark "article-shape" pages for trafilatura.
+1. **Measure** natural breakpoints via Playwright `evaluate` returning `getBoundingClientRect` for headings/sections.
+1. **Normalize** with BeautifulSoup (or selectolax when speed matters): wrap into `.reveal > .slides > section`, drop chrome.
+1. **Inject** the paged-media CSS, fixed to your target ratio.
+1. **Render** in parallel with three strategies — Playwright `page.pdf()`, Paged.js CLI, WeasyPrint — and a fourth Marp pipeline that consumes a trafilatura-extracted Markdown stub.
+1. **Slice** each PDF into per-page files with pypdf, then convert to SVG with `vexy-pdfsvgpy`.
+1. **Write** a Reveal preview that lets the user pick slides across strategies.
 
 ## What to leave on the floor
 

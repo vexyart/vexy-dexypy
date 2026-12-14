@@ -45,14 +45,14 @@ engines where they do the job better:
 1. **Read** — fetch the HTML and localize assets so it works offline. Supports dynamic
    fetching via standard Playwright, `playwrightauthor` (persistent sessions), or
    `cloakbrowser` (stealth Chromium).
-2. **Analyze** — recognize the page (Webflow, MkDocs Material, …) and plan the
+1. **Analyze** — recognize the page (Webflow, MkDocs Material, …) and plan the
    slide breaks at your target aspect ratio.
-3. **Normalize** — restructure the DOM into clean, slide-shaped sections inside the browser
+1. **Normalize** — restructure the DOM into clean, slide-shaped sections inside the browser
    using the companion JS package `vexy-dexyjs`.
-4. **Prepare** — inject the paged-media CSS / reveal.js wrapping each engine
+1. **Prepare** — inject the paged-media CSS / reveal.js wrapping each engine
    wants.
-5. **Render** — export to PDF through every chosen engine, in parallel.
-6. **Write** — split each PDF into named single-page slides, optionally as SVG,
+1. **Render** — export to PDF through every chosen engine, in parallel.
+1. **Write** — split each PDF into named single-page slides, optionally as SVG,
    with an HTML preview to browse.
 
 The companion JavaScript package `vexy-dexyjs` (under `./vexy-dexyjs/`) can be deployed to NPM/CDNs
@@ -103,12 +103,12 @@ New frameworks are plugins in `vexy-dexyjs` / `vexy-dexypy`, not core changes.
 
 ## The engines
 
-| Strategy | Engine | Best for |
-|---|---|---|
-| `playwright` | Headless Chromium | Webflow, JS-heavy, highly styled pages |
-| `vivliostyle` | Chromium typesetting | Long-form / documentation, strong paged media |
-| `reveal` | Native reveal.js (Playwright + pypdf) | The reveal.js path, crisp per-slide capture |
-| `prince` | PrinceXML (opt-in) | Reference-quality paged media, if you have a licence |
+| Strategy      | Engine                                | Best for                                             |
+| ------------- | ------------------------------------- | ---------------------------------------------------- |
+| `playwright`  | Headless Chromium                     | Webflow, JS-heavy, highly styled pages               |
+| `vivliostyle` | Chromium typesetting                  | Long-form / documentation, strong paged media        |
+| `reveal`      | Native reveal.js (Playwright + pypdf) | The reveal.js path, crisp per-slide capture          |
+| `prince`      | PrinceXML (opt-in)                    | Reference-quality paged media, if you have a licence |
 
 Install only what you want — a strategy whose tool is missing is skipped with a
 note, never a crash.

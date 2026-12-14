@@ -27,11 +27,11 @@ Six stages, orchestrated by a Python core that shells out to browser/Node
 engines:
 
 1. **readers** — fetch HTML + localize assets → `PageDoc` ([spec/06](spec/06.md), [spec/07](spec/07.md))
-2. **pre-importers** — classify + plan pagination → `SlidePlan` ([spec/08](spec/08.md)–[10](spec/10.md))
-3. **importers** — framework normalization → normalized `PageDoc` ([spec/11](spec/11.md)–[14](spec/14.md))
-4. **pre-exporters** — paged CSS / reveal wrapping → `RenderJob` ([spec/15](spec/15.md))
-5. **exporters** — HTML → multi-page PDF, N engines in parallel ([spec/16](spec/16.md)–[19](spec/19.md))
-6. **writers** — split + SVG + preview index → `DeckResult` ([spec/20](spec/20.md))
+1. **pre-importers** — classify + plan pagination → `SlidePlan` ([spec/08](spec/08.md)–[10](spec/10.md))
+1. **importers** — framework normalization → normalized `PageDoc` ([spec/11](spec/11.md)–[14](spec/14.md))
+1. **pre-exporters** — paged CSS / reveal wrapping → `RenderJob` ([spec/15](spec/15.md))
+1. **exporters** — HTML → multi-page PDF, N engines in parallel ([spec/16](spec/16.md)–[19](spec/19.md))
+1. **writers** — split + SVG + preview index → `DeckResult` ([spec/20](spec/20.md))
 
 Stages communicate only through the typed IR in [spec/03](spec/03.md). Never let
 one stage reach into another's internals.

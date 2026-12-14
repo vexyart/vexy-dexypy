@@ -61,18 +61,18 @@ dynamic layout changes, computed styles, and page assets are correctly preproces
    CSS), localized for offline use. Supports a choice of standard `playwright`,
    `playwrightauthor` (persistent logged-in sessions via Chrome for Testing), and
    `cloakbrowser` (stealth Chromium for bypassing bot detection).
-2. **Pre-importers** — decision makers. Render the page in a headless browser at the
+1. **Pre-importers** — decision makers. Render the page in a headless browser at the
    target slide viewport and measure how the browser naturally paginates it: collect
    bounding boxes, check visibility, and snap slide breaks to semantics, then count
    how many "screens" run until the next break. Optionally, a cheap local vision model
    refines breaks on unstructured pages.
-3. **Importers** — ingest the page and run `vexy-dexyjs` in the browser context to perform
+1. **Importers** — ingest the page and run `vexy-dexyjs` in the browser context to perform
    general preprocessing and DOM normalization into slide-ready structures.
-4. **Pre-exporters** — the middle of the process: inject paged-media CSS, wrap for
+1. **Pre-exporters** — the middle of the process: inject paged-media CSS, wrap for
    reveal.js (or alternative chassis), and prepare engine-ready HTML.
-5. **Exporters** — the engines that transform HTML into PDF (single- or multi-page).
+1. **Exporters** — the engines that transform HTML into PDF (single- or multi-page).
    Run several in parallel (Playwright Chromium, Vivliostyle, Prince, native Reveal).
-6. **Writers** — purely technical: split exporter output into appropriately named
+1. **Writers** — purely technical: split exporter output into appropriately named
    single-page PDFs, optional SVGs (via `vexy-pdfsvgpy`), and a preview index.
 
 ## Tools it builds on

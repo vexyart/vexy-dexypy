@@ -55,7 +55,7 @@ converge without coordination, treat it as a strong prior.
 
 - **Framework fingerprinting:** a ~200-line rules engine, NOT a library. The
   active reports (cla, dsk, pplx) agree `python-Wappalyzer` is dead (0.3.1,
-  2020) and Wappalyzer went closed. Fingerprints are short and stable:
+  2020\) and Wappalyzer went closed. Fingerprints are short and stable:
   - Webflow → `data-wf-page`, `[data-w-id]`, `html.w-mod-js`, `w-*` classes,
     `webflow.js`.
   - MkDocs Material → `md-content`, `md-typeset`, `md-nav`, `data-md-component`,
@@ -98,9 +98,7 @@ converge without coordination, treat it as a strong prior.
 
 ### Stage 4 — Pre-Exporters (CSS injection + reveal wrapping)
 
-- Inject a reusable paged-media stylesheet: `@page { size: 1920px 1080px;
-  margin: 0 }`, `section/.slide { break-after: page; width/height fixed;
-  overflow: hidden }`, `h2 { break-before: page }`.
+- Inject a reusable paged-media stylesheet: `@page { size: 1920px 1080px; margin: 0 }`, `section/.slide { break-after: page; width/height fixed; overflow: hidden }`, `h2 { break-before: page }`.
 - Wrap into `.reveal > .slides > section` for the reveal path (the canonical
   IDEA normalization).
 
@@ -131,8 +129,7 @@ Ship four engines; each is a plugin implementing one ABC.
   wraps `pdftocairo` (poppler) with a `mutool convert` fallback. Avoid Inkscape
   (breaks ligatures) and cairosvg/svglib (wrong direction; already on
   vexy-pdfsvgpy's reject list).
-- **Reveal preview writer:** emit `index.html` with one `<section><img
-  src="slide.svg"></section>` per page inside the reveal chassis,
+- **Reveal preview writer:** emit `index.html` with one `<section><img src="slide.svg"></section>` per page inside the reveal chassis,
   `Reveal.initialize({width:1920,height:1080})`.
 
 ## Cross-cutting decisions
@@ -162,8 +159,8 @@ Ship four engines; each is a plugin implementing one ABC.
 1. **Week 1 — walking skeleton:** httpx/Playwright reader → generic importer →
    Playwright exporter → pypdf writer → Fire `build URL`. One strategy, one
    deck/sec on static pages.
-2. **Weeks 2–3 — CMS-aware:** Webflow + MkDocs importers; Vivliostyle +
+1. **Weeks 2–3 — CMS-aware:** Webflow + MkDocs importers; Vivliostyle +
    native reveal exporters; fingerprint engine; viewport pagination.
    Benchmark against fontlab.com and blog.fontlab.com.
-3. **Week 4+ — optional intelligence:** MiniCPM-V pre-importer behind a flag;
+1. **Week 4+ — optional intelligence:** MiniCPM-V pre-importer behind a flag;
    SVG output via vexy-pdfsvgpy; reveal preview writer.

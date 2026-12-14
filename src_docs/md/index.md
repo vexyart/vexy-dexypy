@@ -16,11 +16,11 @@ choice to you.
 ## What goes in, what comes out
 
 Input
-:   An `http://` or `https://` URL, or a path to a local `.html` file.
+: An `http://` or `https://` URL, or a path to a local `.html` file.
 
 Output
-:   A folder per page under `out/`, with one sub-folder per rendering strategy
-    and a `_meta/` folder that records the slide plan and the run summary.
+: A folder per page under `out/`, with one sub-folder per rendering strategy
+and a `_meta/` folder that records the slide plan and the run summary.
 
 For `vexy-dexypy build https://www.vexy.art/lines/` the result looks like this
 (the folder name is a slug derived from the URL):
@@ -41,14 +41,14 @@ writes the decks that worked.
 ## The six stages
 
 1. **Read**: fetch the page (or copy the local file).
-2. **Analyze**: recognize the page builder (Webflow, MkDocs Material, and
+1. **Analyze**: recognize the page builder (Webflow, MkDocs Material, and
    others) and plan slide breaks at the target stage size.
-3. **Normalize**: restructure the DOM into slide-shaped `<section>` elements,
+1. **Normalize**: restructure the DOM into slide-shaped `<section>` elements,
    in the browser, with the bundled `vexy-dexyjs` preprocessor.
-4. **Prepare**: write the paged-media CSS, reveal.js, impress.js or Marp
+1. **Prepare**: write the paged-media CSS, reveal.js, impress.js or Marp
    wrapping that each engine expects.
-5. **Render**: export a combined PDF through every selected engine.
-6. **Write**: split each PDF into numbered single-page files, optionally
+1. **Render**: export a combined PDF through every selected engine.
+1. **Write**: split each PDF into numbered single-page files, optionally
    convert them to SVG, and write an HTML preview.
 
 [Architecture](architecture.md) follows one page through every stage.

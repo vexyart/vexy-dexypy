@@ -6,11 +6,11 @@ Python entry points, so another package can add one without changing
 
 ## Entry-point groups
 
-| Group | Plugin returns | Selected by |
-|---|---|---|
-| `vexy_dexypy.readers` | a reader | highest `can_read(source)` score (in `localize` mode) |
-| `vexy_dexypy.importers` | an importer | `name` equal to the classified page type, else `generic` |
-| `vexy_dexypy.exporters` | an exporter | `name` listed in `--strategies`, or `all` with `available()` true |
+| Group                   | Plugin returns | Selected by                                                       |
+| ----------------------- | -------------- | ----------------------------------------------------------------- |
+| `vexy_dexypy.readers`   | a reader       | highest `can_read(source)` score (in `localize` mode)             |
+| `vexy_dexypy.importers` | an importer    | `name` equal to the classified page type, else `generic`          |
+| `vexy_dexypy.exporters` | an exporter    | `name` listed in `--strategies`, or `all` with `available()` true |
 
 Each entry point names a class. `vexy-dexypy` calls it with no arguments to
 create the plugin. A plugin that fails to load is skipped and logged at

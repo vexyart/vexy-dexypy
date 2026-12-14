@@ -137,6 +137,7 @@ The implementation followed in `79f25ea`.
 ### Fixed
 
 - **Localized pages rendered unstyled.** Three causes, all fixed:
+
   - Localized `<link>`/`<script>` kept `integrity`/`crossorigin`; under `file://`
     (and even http) Subresource Integrity blocks the now-local stylesheet. The
     localizer strips both attributes (`readers/localize.py`).
@@ -145,16 +146,19 @@ The implementation followed in `79f25ea`.
   - An already-reveal-shaped live page (e.g. a vexy.art deck) short-circuited
     normalization and kept `assets/` refs relative to `raw/`, which broke once
     the HTML moved to the strategy dir. The `already_reveal` branch now relocates
-    + rewrites paths via `write_normalized` for raw input (idempotent no-op for
-    our own normalized output).
+    - rewrites paths via `write_normalized` for raw input (idempotent no-op for
+      our own normalized output).
+
 - **Browser navigation hardened.** All local-page rendering (playwright/reveal/
   vision/pagination probe) now serves the deck over a throwaway loopback HTTP
   server and waits for `load` instead of opening `file://` and waiting for
   `networkidle` — a real http:// origin avoids file:// CORS/SRI/font quirks, and
   `load` doesn't hang when offline JS retries dead CDN assets (`_browser.py`;
   fixes the fontlab-8 `Page.goto` timeout).
+
 - **Webflow "Made in Webflow" badge** (`.w-webflow-badge`) is DOM-removed in the
   importer and force-hidden via the pre-exporter theme CSS.
+
 - Reveal chassis now disables all reveal.js UI chrome (controls, progress,
   slide-number, help/pause overlays) via `Reveal.initialize` flags plus a CSS
   guard — slides are destined for PDF/SVG and must not show navigation buttons
@@ -165,6 +169,7 @@ The implementation followed in `79f25ea`.
   chassis via the new `dom.head_styles` helper. Previously `wrap_reveal` emitted
   an empty `<head>`, so the localized framework/highlight CSS (spec/07, spec/13)
   never loaded and decks rendered as unstyled prose.
+
 - `examples/webflow_fontlab_8.py`: corrected a malformed `httpshttps://` URL and
   the copy-pasted header/docstring (was duplicating the homepage example).
 
