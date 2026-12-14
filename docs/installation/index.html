@@ -809,28 +809,26 @@ need extra programs on your <code>PATH</code>.</p>
 </ul>
 <h2 id="install-the-package">Install the package<a aria-label="Permanent link" class="headerlink" href="#install-the-package" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Install the package with <code>uv</code>:</p>
+<li>Install the package with <code>uv</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>vexy-dexypy
 </code></pre></div>
 <p>Or run it without installing:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uvx<span class="w"> </span>vexy-dexypy<span class="w"> </span>--help
 </code></pre></div>
-</li>
-<li>
-<p>Install the Chromium browser that Playwright drives:</p>
+<ol>
+<li>Install the Chromium browser that Playwright drives:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>playwright<span class="w"> </span>install<span class="w"> </span>chromium
 </code></pre></div>
-</li>
-<li>
-<p>Check which strategies are available on your machine:</p>
+<ol>
+<li>Check which strategies are available on your machine:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>vexy-dexypy<span class="w"> </span>build<span class="w"> </span>--help
 </code></pre></div>
 <p>The help text ends with a line such as
-<code>Available strategies: impress, playwright, reveal.</code> and, if some are
-missing, <code>Unavailable (install deps): …</code>.</p>
-</li>
-</ol>
+   <code>Available strategies: impress, playwright, reveal.</code> and, if some are
+   missing, <code>Unavailable (install deps): …</code>.</p>
 <h2 id="optional-extras">Optional extras<a aria-label="Permanent link" class="headerlink" href="#optional-extras" title="Permanent link">&para;</a></h2>
 <p>The package defines these extras in <code>pyproject.toml</code>:</p>
 <table>
@@ -916,24 +914,22 @@ missing is skipped when you ask for <code>all</code> strategies.</p>
 </code></pre></div>
 <h2 id="install-from-source">Install from source<a aria-label="Permanent link" class="headerlink" href="#install-from-source" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Clone the repository:</p>
+<li>Clone the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-dexypy.git
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-dexypy
 </code></pre></div>
-</li>
-<li>
-<p>Create the environment with all extras:</p>
+<ol>
+<li>Create the environment with all extras:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>all
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>uv<span class="w"> </span>run<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>chromium
 </code></pre></div>
-</li>
-<li>
-<p>Run the tool from the checkout:</p>
+<ol>
+<li>Run the tool from the checkout:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>uv<span class="w"> </span>run<span class="w"> </span>vexy-dexypy<span class="w"> </span>--help
 </code></pre></div>
-</li>
-</ol>
 <p>The version number comes from the latest git tag (through <code>hatch-vcs</code>), so a
 checkout without tags reports a development version.</p>
 

@@ -807,24 +807,24 @@
 </ul>
 <h2 id="build-decks-from-a-url">Build decks from a URL<a aria-label="Permanent link" class="headerlink" href="#build-decks-from-a-url" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Run <code>build</code> with the URL:</p>
+<li>Run <code>build</code> with the URL:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vexy-dexypy<span class="w"> </span>build<span class="w"> </span>https://www.vexy.art/lines/
 </code></pre></div>
 <p>The tool fetches the page, classifies it, plans the slide breaks at the
-default 1280×720 stage, and runs every available strategy.</p>
-</li>
-<li>
-<p>Read the summary table. Each row shows a strategy, a ✓ or ✗, the slide
-   count, and the output folder or the error:</p>
+   default 1280×720 stage, and runs every available strategy.</p>
+<ol>
+<li>Read the summary table. Each row shows a strategy, a ✓ or ✗, the slide
+   count, and the output folder or the error:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>strategy     result  slides  output / error
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>playwright   ✓           11  out/www-vexy-art-lines/playwright
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>reveal       ✓            9  out/www-vexy-art-lines/reveal
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2/2 strategies succeeded.
 </code></pre></div>
 <p>The slide counts depend on the live page and on which engines you have
-installed.</p>
-</li>
+   installed.</p>
+<ol>
 <li>
 <p>Open a strategy's preview, for example
    <code>out/www-vexy-art-lines/playwright/index.html</code>, to page through its slides.</p>
@@ -858,18 +858,16 @@ remote assets it references.</p>
 <p>Each stage writes JSON sidecars into <code>_meta/</code>, so you can repeat later stages
 without fetching again.</p>
 <ul>
-<li>
-<p>Re-render one strategy from the existing sidecars:</p>
+<li>Re-render one strategy from the existing sidecars:</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>vexy-dexypy<span class="w"> </span>render<span class="w"> </span>www-vexy-art-lines<span class="w"> </span>reveal
 </code></pre></div>
-</li>
-<li>
-<p>Split an existing PDF into numbered slides with a preview:</p>
+<ul>
+<li>Split an existing PDF into numbered slides with a preview:</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>vexy-dexypy<span class="w"> </span>split<span class="w"> </span>out/www-vexy-art-lines/playwright/_combined.pdf<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--out<span class="w"> </span>out/www-vexy-art-lines/playwright<span class="w"> </span>--svg
 </code></pre></div>
-</li>
-</ul>
 <p>See <a href="../cli/">Command line</a> for every command and flag.</p>
 
 

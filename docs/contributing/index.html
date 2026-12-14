@@ -826,23 +826,21 @@
 change must deviate from it, update that chapter in the same change.</p>
 <h2 id="set-up-a-development-environment">Set up a development environment<a aria-label="Permanent link" class="headerlink" href="#set-up-a-development-environment" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Clone the repository and enter it:</p>
+<li>Clone the repository and enter it:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-dexypy.git
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-dexypy
 </code></pre></div>
-</li>
-<li>
-<p>Install the package with all extras and the dev tools:</p>
+<ol>
+<li>Install the package with all extras and the dev tools:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>all
 </code></pre></div>
-</li>
-<li>
-<p>Install Chromium for Playwright:</p>
+<ol>
+<li>Install Chromium for Playwright:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>run<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>chromium
 </code></pre></div>
-</li>
-</ol>
 <h2 id="run-the-checks">Run the checks<a aria-label="Permanent link" class="headerlink" href="#run-the-checks" title="Permanent link">&para;</a></h2>
 <p>The test suite uses the HTML fixtures in <code>tests/fixtures/</code> and mocks network
 calls:</p>
